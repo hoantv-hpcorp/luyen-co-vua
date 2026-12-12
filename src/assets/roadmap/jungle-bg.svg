@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="736" viewBox="0 0 380 736">
+  <defs>
+    <!-- Base jungle floor gradient: deeper canopy shade at edges, sunlit clearing in middle -->
+    <linearGradient id="floorBase" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1f491c"/>
+      <stop offset="16%" stop-color="#2c6026"/>
+      <stop offset="50%" stop-color="#356e2d"/>
+      <stop offset="84%" stop-color="#2c6026"/>
+      <stop offset="100%" stop-color="#1f491c"/>
+    </linearGradient>
+
+    <!-- Warm dappled sunlight pools -->
+    <radialGradient id="sunDapple" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c9f076" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#9ad654" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#9ad654" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Deep canopy shadow pockets -->
+    <radialGradient id="canopyShade" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#102b0f" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#153514" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#153514" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Reusable tropical frond silhouette for deep jungle edges -->
+    <g id="edgeFrond">
+      <path d="M0,0 C18,-10 38,-14 62,-8 C44,-2 26,4 0,6 Z" fill="#1b4319"/>
+      <path d="M4,4 C22,-4 44,-2 68,8 C46,10 24,10 2,8 Z" fill="#21501f"/>
+      <path d="M2,8 C18,8 36,16 54,28 C34,24 18,18 0,12 Z" fill="#183b16"/>
+    </g>
+
+    <!-- Reusable small mossy stone -->
+    <g id="mossRock">
+      <ellipse cx="0" cy="2" rx="13" ry="8" fill="#173415" opacity="0.35"/>
+      <ellipse cx="0" cy="0" rx="12" ry="7.5" fill="#6b7a68"/>
+      <ellipse cx="-2" cy="-2" rx="8.5" ry="4.5" fill="#879682"/>
+      <path d="M-9,-1 C-6,-6 1,-7 6,-4 C2,-2 -3,-1 -9,-1 Z" fill="#5b963d"/>
+    </g>
+
+    <!-- Reusable tiny ground grass blades -->
+    <g id="miniGrass" stroke-linecap="round" fill="none">
+      <path d="M0,0 Q-4,-7 -7,-11" stroke="#4b8a39" stroke-width="1.8"/>
+      <path d="M2,0 Q1,-9 0,-14" stroke="#62a648" stroke-width="1.8"/>
+      <path d="M4,0 Q8,-6 11,-10" stroke="#458234" stroke-width="1.7"/>
+    </g>
+
+    <!-- Reusable tiny wildflower cluster -->
+    <g id="tinyBlooms">
+      <circle cx="0" cy="0" r="3" fill="#f27a5c"/>
+      <circle cx="0" cy="0" r="1.2" fill="#ffe066"/>
+      <circle cx="8" cy="-4" r="2.5" fill="#f5cf54"/>
+      <circle cx="8" cy="-4" r="1" fill="#d97724"/>
+      <circle cx="5" cy="5" r="2.3" fill="#e070aa"/>
+      <circle cx="5" cy="5" r="0.9" fill="#fff099"/>
+    </g>
+  </defs>
+
+  <!-- 1. Seamless base jungle floor -->
+  <rect width="380" height="736" fill="url(#floorBase)"/>
+
+  <!-- 2. Organic mossy clearing bands (wrapped cleanly across y=0 and y=736) -->
+  <path d="M 65,-40 C 120,40 270,70 305,155 C 340,240 235,310 155,368 C 75,426 55,515 110,595 C 165,675 260,670 65,696 L 65,776 L -20,776 L -20,-40 Z"
+        fill="#275622" opacity="0.45"/>
+  <path d="M 325,-40 C 260,45 140,85 110,175 C 80,265 185,320 255,380 C 325,440 315,530 245,605 C 175,680 240,700 325,696 L 400,696 L 400,-40 Z"
+        fill="#24501f" opacity="0.42"/>
+
+  <!-- Lighter sunlit mossy patches -->
+  <ellipse cx="190" cy="92" rx="118" ry="64" fill="#3e7c34" opacity="0.42"/>
+  <ellipse cx="148" cy="235" rx="108" ry="68" fill="#418035" opacity="0.38"/>
+  <ellipse cx="234" cy="395" rx="116" ry="72" fill="#3d7a33" opacity="0.42"/>
+  <ellipse cx="154" cy="560" rx="112" ry="68" fill="#428236" opacity="0.38"/>
+  <ellipse cx="190" cy="698" rx="110" ry="52" fill="#3e7c34" opacity="0.36"/>
+
+  <!-- Subtle winding earthy jungle clearing trail -->
+  <path d="M 98,736 C 110,670 250,620 275,552 C 300,484 125,440 105,368 C 85,296 255,252 275,184 C 295,116 115,68 98,0"
+        fill="none" stroke="#477a33" stroke-width="58" stroke-linecap="round" opacity="0.38"/>
+  <path d="M 98,736 C 110,670 250,620 275,552 C 300,484 125,440 105,368 C 85,296 255,252 275,184 C 295,116 115,68 98,0"
+        fill="none" stroke="#53883a" stroke-width="26" stroke-linecap="round" opacity="0.28"/>
+
+  <!-- 3. Dappled sunlight pools filtering through the Jurassic canopy -->
+  <circle cx="170" cy="115" r="88" fill="url(#sunDapple)"/>
+  <circle cx="235" cy="285" r="96" fill="url(#sunDapple)"/>
+  <circle cx="135" cy="465" r="92" fill="url(#sunDapple)"/>
+  <circle cx="225" cy="645" r="86" fill="url(#sunDapple)"/>
+
+  <!-- 4. Deep canopy shade along left & right borders (wrapped cleanly at top/bottom) -->
+  <ellipse cx="12" cy="0" rx="58" ry="84" fill="url(#canopyShade)"/>
+  <ellipse cx="12" cy="736" rx="58" ry="84" fill="url(#canopyShade)"/>
+  <ellipse cx="368" cy="184" rx="64" ry="96" fill="url(#canopyShade)"/>
+  <ellipse cx="8" cy="368" rx="62" ry="96" fill="url(#canopyShade)"/>
+  <ellipse cx="372" cy="552" rx="60" ry="92" fill="url(#canopyShade)"/>
+
+  <!-- 5. Jungle canopy frond silhouettes framing left & right edges -->
+  <use href="#edgeFrond" transform="translate(-8, 42) rotate(12) scale(1.1)"/>
+  <use href="#edgeFrond" transform="translate(388, 128) scale(-1.15, 1.15) rotate(8)"/>
+  <use href="#edgeFrond" transform="translate(-10, 260) rotate(-6) scale(1.2)"/>
+  <use href="#edgeFrond" transform="translate(388, 340) scale(-1.1, 1.1) rotate(16)"/>
+  <use href="#edgeFrond" transform="translate(-8, 495) rotate(10) scale(1.15)"/>
+  <use href="#edgeFrond" transform="translate(388, 610) scale(-1.2, 1.2) rotate(-8)"/>
+  <!-- Seam-wrapped edge fronds at y=0 / y=736 -->
+  <use href="#edgeFrond" transform="translate(386, -4) scale(-1.0, 1.0) rotate(14)"/>
+  <use href="#edgeFrond" transform="translate(386, 732) scale(-1.0, 1.0) rotate(14)"/>
+
+  <!-- 6. Scattered mossy Jurassic stones -->
+  <use href="#mossRock" transform="translate(52, 138) scale(0.95)"/>
+  <use href="#mossRock" transform="translate(332, 245) scale(1.1) rotate(-8)"/>
+  <use href="#mossRock" transform="translate(46, 430) scale(0.85) rotate(10)"/>
+  <use href="#mossRock" transform="translate(318, 515) scale(1.0) rotate(-6)"/>
+  <use href="#mossRock" transform="translate(64, 668) scale(0.9) rotate(6)"/>
+
+  <!-- 7. Hand-drawn mini grass tufts woven into the ground -->
+  <use href="#miniGrass" transform="translate(48, 72)"/>
+  <use href="#miniGrass" transform="translate(322, 86) scale(-1, 1)"/>
+  <use href="#miniGrass" transform="translate(112, 178)"/>
+  <use href="#miniGrass" transform="translate(298, 198) scale(-0.9, 0.9)"/>
+  <use href="#miniGrass" transform="translate(58, 310) scale(1.1)"/>
+  <use href="#miniGrass" transform="translate(262, 342)"/>
+  <use href="#miniGrass" transform="translate(334, 412) scale(-1, 1)"/>
+  <use href="#miniGrass" transform="translate(94, 492)"/>
+  <use href="#miniGrass" transform="translate(286, 586) scale(-1.05, 1.05)"/>
+  <use href="#miniGrass" transform="translate(44, 622)"/>
+  <use href="#miniGrass" transform="translate(184, 682) scale(0.9)"/>
+  <use href="#miniGrass" transform="translate(326, 704) scale(-0.95, 0.95)"/>
+
+  <!-- 8. Tiny wildflower accents scattered across the moss -->
+  <use href="#tinyBlooms" transform="translate(302, 54) scale(0.9)"/>
+  <use href="#tinyBlooms" transform="translate(68, 212) scale(0.85) rotate(18)"/>
+  <use href="#tinyBlooms" transform="translate(316, 312) scale(0.95) rotate(-14)"/>
+  <use href="#tinyBlooms" transform="translate(74, 548) scale(0.9) rotate(10)"/>
+  <use href="#tinyBlooms" transform="translate(304, 654) scale(0.85) rotate(-20)"/>
+</svg>
