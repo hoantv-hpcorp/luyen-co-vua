@@ -1,4 +1,4 @@
-import raw from "../../extractor/puzzles.json";
+import raw from "./puzzles.json";
 
 export interface Topic {
   id: string;
