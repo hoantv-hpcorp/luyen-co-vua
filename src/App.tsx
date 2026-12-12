@@ -4,6 +4,7 @@ import { avatarById } from "./avatars";
 import { boardTheme } from "./boardTheme";
 import ConfirmDialog from "./ConfirmDialog";
 import { puzzles, puzzlesOf, topics } from "./data";
+import PlayBot from "./PlayBot";
 import ProfileDialog from "./ProfileDialog";
 import {
   createProfile,
@@ -58,7 +59,27 @@ function validTopicId(topicId: string | null) {
   return topics.find((t) => t.id === topicId)?.id ?? null;
 }
 
+function GraduationCapIcon() {
+  return (
+    <svg
+      className="cap-icon"
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      aria-hidden="true"
+    >
+      <path d="M12 3 2 8.5 12 14l10-5.5L12 3Z" fill="#dfe7ef" />
+      <path d="M5.5 11.2V16c0 1.6 3 3 6.5 3s6.5-1.4 6.5-3v-4.8L12 14.8l-6.5-3.6Z" fill="#b4c4d4" />
+      <path d="M20 9.6v5.2" stroke="#ffd54a" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="20" cy="15.8" r="1.4" fill="#ffd54a" />
+    </svg>
+  );
+}
+
+type AppMode = "learn" | "play";
+
 export default function App() {
+  const [mode, setMode] = useState<AppMode>("learn");
   const [profileStore, setProfileStore] = useState(loadProfiles);
   const activeProfile = getActiveProfile(profileStore);
   const activeAvatar = avatarById(activeProfile.avatarId);
@@ -142,6 +163,7 @@ export default function App() {
   }
 
   function openTopic(id: string) {
+    setMode("learn");
     setProfileStore((old) =>
       updateActiveProgress(old, { solved: getActiveProfile(old).solved, topic: id }),
     );
@@ -224,14 +246,46 @@ export default function App() {
             ▾
           </span>
         </button>
-        {topics.map((t) => (
-          <button key={t.id} className={t.id === topicId ? "active" : ""} onClick={() => openTopic(t.id)}>
-            <span>{t.title}</span>
-            <small>
-              {doneIn(t.id)}/{t.count}
-            </small>
+        <div className="mode-nav" role="tablist" aria-label="Chế độ chơi">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "learn"}
+            className={mode === "learn" ? "mode-btn active" : "mode-btn"}
+            onClick={() => setMode("learn")}
+          >
+            <span className="mode-label">
+              <GraduationCapIcon />
+              <span>Luyện tập</span>
+            </span>
           </button>
-        ))}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "play"}
+            className={mode === "play" ? "mode-btn active" : "mode-btn"}
+            onClick={() => setMode("play")}
+          >
+            <span>🤖 Chơi với máy</span>
+          </button>
+        </div>
+        {mode === "learn" && (
+          <div className="sidebar-topics">
+            <span className="sidebar-section-label">Chủ đề bài tập</span>
+            {topics.map((t) => (
+              <button
+                key={t.id}
+                className={t.id === topicId && !choosing ? "active" : ""}
+                onClick={() => openTopic(t.id)}
+              >
+                <span>{t.title}</span>
+                <small>
+                  {doneIn(t.id)}/{t.count}
+                </small>
+              </button>
+            ))}
+          </div>
+        )}
         <button type="button" className="reset-all" onClick={() => setResetDialogOpen(true)}>
           <svg
             className="reset-all-icon"
@@ -269,79 +323,88 @@ export default function App() {
         />
       </nav>
 
-      <main>
-        {topic && puzzle ? (
-          <>
-            <header>
-              <h1>
-                {topic.title} · Bài {index + 1}/{list.length}
-              </h1>
-              <p>{topic.goal}</p>
-            </header>
-            <Trainer
-              key={`${activeProfile.id}:${puzzle.id}`}
-              puzzle={puzzle}
-              topic={topic}
-              onSolved={() => markSolved(puzzle.id)}
-              onNext={list[index + 1] ? () => setPuzzleId(list[index + 1].id) : null}
-              onTopics={() => setChoosing(true)}
-            />
-          </>
-        ) : (
-          <>
-            <header>
-              <h1>Chọn một chủ đề để bắt đầu</h1>
-            </header>
-            <div className="board">
-              <Chessboard options={{ ...boardTheme, id: "idle", allowDragging: false }} />
-            </div>
-          </>
-        )}
-      </main>
+      {mode === "play" ? (
+        <PlayBot />
+      ) : (
+        <>
+          <main>
+            {topic && puzzle ? (
+              <>
+                <header>
+                  <h1>
+                    {topic.title} · Bài {index + 1}/{list.length}
+                  </h1>
+                  <p>{topic.goal}</p>
+                </header>
+                <Trainer
+                  key={`${activeProfile.id}:${puzzle.id}`}
+                  puzzle={puzzle}
+                  topic={topic}
+                  onSolved={() => markSolved(puzzle.id)}
+                  onNext={list[index + 1] ? () => setPuzzleId(list[index + 1].id) : null}
+                  onTopics={() => setChoosing(true)}
+                />
+              </>
+            ) : (
+              <>
+                <header>
+                  <h1>Chọn một chủ đề để bắt đầu</h1>
+                </header>
+                <div className="board">
+                  <Chessboard options={{ ...boardTheme, id: "idle", allowDragging: false }} />
+                </div>
+              </>
+            )}
+          </main>
 
-      <aside className="panel">
-        <h2>🎓 Học</h2>
-        {topic && puzzle && !choosing ? (
-          <>
-            <div className="coach">
-              <span className="avatar">♞</span>
-              <p>{puzzle.hint}</p>
-            </div>
-            <Roadmap
-              key={`${activeProfile.id}:${topic.id}`}
-              puzzles={list}
-              solved={solved}
-              currentId={puzzle.id}
-              unlocked={frontier(topic.id, solved)}
-              onSelect={setPuzzleId}
-            />
-            <footer>
-              <h3>{doneIn(topic.id) === list.length ? `${topic.title}: hoàn thành! 🏆` : topic.title}</h3>
-              <div className="actions">
-                <button className="list" onClick={() => setChoosing(true)} aria-label="Danh sách chủ đề">
-                  ☰
-                </button>
-                <button className="primary" disabled={!nextId} onClick={() => setPuzzleId(nextId!)}>
-                  Bài tiếp theo
-                </button>
+          <aside className="panel">
+            <h2 className="panel-title-with-icon">
+              <GraduationCapIcon />
+              <span>Luyện tập</span>
+            </h2>
+            {topic && puzzle && !choosing ? (
+              <>
+                <div className="coach">
+                  <span className="avatar">♞</span>
+                  <p>{puzzle.hint}</p>
+                </div>
+                <Roadmap
+                  key={`${activeProfile.id}:${topic.id}`}
+                  puzzles={list}
+                  solved={solved}
+                  currentId={puzzle.id}
+                  unlocked={frontier(topic.id, solved)}
+                  onSelect={setPuzzleId}
+                />
+                <footer>
+                  <h3>{doneIn(topic.id) === list.length ? `${topic.title}: hoàn thành! 🏆` : topic.title}</h3>
+                  <div className="actions">
+                    <button className="list" onClick={() => setChoosing(true)} aria-label="Danh sách chủ đề">
+                      ☰
+                    </button>
+                    <button className="primary" disabled={!nextId} onClick={() => setPuzzleId(nextId!)}>
+                      Bài tiếp theo
+                    </button>
+                  </div>
+                </footer>
+              </>
+            ) : (
+              <div className="topics">
+                {topics.map((t) => (
+                  <button key={t.id} onClick={() => openTopic(t.id)}>
+                    <strong>{t.title}</strong>
+                    <span>{t.goal}</span>
+                    <progress value={doneIn(t.id)} max={t.count} />
+                    <small>
+                      Đã giải {doneIn(t.id)}/{t.count}
+                    </small>
+                  </button>
+                ))}
               </div>
-            </footer>
-          </>
-        ) : (
-          <div className="topics">
-            {topics.map((t) => (
-              <button key={t.id} onClick={() => openTopic(t.id)}>
-                <strong>{t.title}</strong>
-                <span>{t.goal}</span>
-                <progress value={doneIn(t.id)} max={t.count} />
-                <small>
-                  Đã giải {doneIn(t.id)}/{t.count}
-                </small>
-              </button>
-            ))}
-          </div>
-        )}
-      </aside>
+            )}
+          </aside>
+        </>
+      )}
 
       {profileDialogOpen && (
         <ProfileDialog
