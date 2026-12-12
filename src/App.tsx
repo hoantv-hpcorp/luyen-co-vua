@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type Keyboard
 import { Chessboard } from "react-chessboard";
 import { avatarById } from "./avatars";
 import { boardTheme } from "./boardTheme";
+import ConfirmDialog from "./ConfirmDialog";
 import { puzzles, puzzlesOf, topics } from "./data";
 import ProfileDialog from "./ProfileDialog";
 import {
@@ -67,6 +68,7 @@ export default function App() {
   const [puzzleId, setPuzzleId] = useState(() => (topicId ? resumeAt(topicId, solved) : 0));
   const [choosing, setChoosing] = useState(!topicId);
   const [profileDialogOpen, setProfileDialogOpen] = useState(false);
+  const [resetDialogOpen, setResetDialogOpen] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(loadSidebarWidth);
   const [resizing, setResizing] = useState(false);
   const dragRef = useRef<{ startX: number; startWidth: number } | null>(null);
@@ -184,11 +186,11 @@ export default function App() {
     }
   }
 
-  function resetProgress() {
-    if (!window.confirm(`Xóa toàn bộ tiến độ của "${activeProfile.name}"?`)) return;
+  function confirmResetProgress() {
     setProfileStore((old) => resetActiveProgress(old));
     setPuzzleId(0);
     setChoosing(true);
+    setResetDialogOpen(false);
   }
 
   return (
@@ -230,8 +232,23 @@ export default function App() {
             </small>
           </button>
         ))}
-        <button className="reset-all" onClick={resetProgress}>
-          Xóa tiến độ
+        <button type="button" className="reset-all" onClick={() => setResetDialogOpen(true)}>
+          <svg
+            className="reset-all-icon"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Xóa tiến độ</span>
         </button>
         <div
           className="sidebar-resizer"
@@ -336,6 +353,27 @@ export default function App() {
           onUpdate={handleUpdateProfile}
           onDelete={handleDeleteProfile}
           onClose={() => setProfileDialogOpen(false)}
+        />
+      )}
+
+      {resetDialogOpen && (
+        <ConfirmDialog
+          title="Xóa toàn bộ tiến độ?"
+          description={
+            <>
+              <div className="confirm-profile-pill">
+                <img src={activeAvatar.src} alt="" width={28} height={28} />
+                <strong>{activeProfile.name}</strong>
+                <span>
+                  {activeProfile.solved.length}/{puzzles.length} bài
+                </span>
+              </div>
+              <p>Tất cả các bài đã giải của hồ sơ này sẽ được đặt lại từ đầu. Hành động này không thể hoàn tác.</p>
+            </>
+          }
+          confirmLabel="Xóa tiến độ"
+          onConfirm={confirmResetProgress}
+          onCancel={() => setResetDialogOpen(false)}
         />
       )}
     </div>
